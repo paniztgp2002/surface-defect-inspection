@@ -4,7 +4,7 @@ An API that looks at a photo of a magnetic tile, classifies it as defect-free or
 
 Built on the public [magnetic tile defect dataset](https://github.com/abin24/Magnetic-tile-defect-datasets.) (1,344 grayscale images). The same setup applies to any visual inspection line: welds, pipes, castings, panels.
 
-**Live demo:** _add your Render URL here_ · **API docs:** `/docs`
+**Live demo:** https://surface-defect-inspection.onrender.com · **API docs:** https://surface-defect-inspection.onrender.com/docs
 
 ## The problem
 
