@@ -1,0 +1,102 @@
+{
+  "model": "hog_logistic_regression",
+  "pretrained": false,
+  "train_device": "cpu",
+  "train_seconds": 2.0,
+  "best_validation_macro_f1": 0.7027,
+  "settings": {
+    "C": 1.0
+  },
+  "cpu_latency_ms": 10.62,
+  "size_mb": 0.2,
+  "test": {
+    "accuracy": 0.7962,
+    "macro_f1": 0.6952,
+    "defect_recall": 0.5692,
+    "false_alarm_rate": 0.089,
+    "recall_by_class": {
+      "free": 0.911,
+      "blowhole": 0.4,
+      "break": 0.267,
+      "crack": 1.0,
+      "fray": 1.0,
+      "uneven": 0.562
+    },
+    "confusion_matrix": [
+      [
+        133,
+        3,
+        0,
+        4,
+        0,
+        6
+      ],
+      [
+        12,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        11,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        5,
+        0
+      ],
+      [
+        5,
+        2,
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "review_policy": [
+      {
+        "threshold": 0.5,
+        "defects_missed": 27,
+        "defect_recall": 0.5846,
+        "good_tiles_sent_to_review": 0.0959
+      },
+      {
+        "threshold": 0.7,
+        "defects_missed": 27,
+        "defect_recall": 0.5846,
+        "good_tiles_sent_to_review": 0.1027
+      },
+      {
+        "threshold": 0.9,
+        "defects_missed": 23,
+        "defect_recall": 0.6462,
+        "good_tiles_sent_to_review": 0.1507
+      },
+      {
+        "threshold": 0.97,
+        "defects_missed": 17,
+        "defect_recall": 0.7385,
+        "good_tiles_sent_to_review": 0.2123
+      }
+    ]
+  }
+}
