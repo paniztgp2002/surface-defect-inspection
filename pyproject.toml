@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "surface-defect-inspection"
+version = "0.1.0"
+description = "Classify surface defects on magnetic tiles and decide which tiles need a human inspector"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "python-multipart>=0.0.9",
+    "numpy>=1.26",
+    "pillow>=10.0",
+    "onnxruntime>=1.17",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.1", "torchvision>=0.16", "onnx>=1.15", "scikit-learn>=1.4", "scikit-image>=0.22", "pandas>=2.0", "joblib>=1.3"]
+dev = ["pytest>=8", "httpx>=0.27", "onnx>=1.15"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
