@@ -37,7 +37,23 @@ Training choices: augmentation (flips, small rotations and shifts, brightness an
 
 ## Results
 
-<!-- RESULTS -->
+Test set: 211 tiles (146 defect-free, 65 defective), all models trained and timed on the same Colab machine (T4 GPU for training, CPU for latency).
+
+| Model | Pretrained | Accuracy | Macro F1 | Defect recall | False alarm rate | CPU latency | Size |
+|---|---|---|---|---|---|---|---|
+| HOG + logistic regression | no | 79.6% | 0.695 | 56.9% | 8.9% | 10.6 ms | 0.2 MB |
+| Small CNN (from scratch) | no | 68.2% | 0.136 | 1.5% | 1.4% | 32.7 ms | 1.6 MB |
+| MobileNetV3-Small | yes | **86.7%** | **0.787** | **72.3%** | 3.4% | **7.9 ms** | 6.2 MB |
+| ResNet18 (deployed) | yes | 85.3% | 0.765 | 61.5% | 3.4% | 34.9 ms | 44.8 MB |
+
+**With the review policy** (a tile passes only if the model is at least 90% sure it is defect-free), ResNet18 catches 86.2% of defective tiles and sends 24.0% of good tiles to an inspector; MobileNetV3 catches 87.7% and sends 19.2%. At 97%, both catch 93.8% of defects (4 missed out of 65), at the cost of reviewing 34% to 40% of good tiles.
+
+What I took from it:
+
+- **Transfer learning made the difference.** The small CNN trained from scratch never learned to find defects on about 920 training images; it called almost everything defect-free. The same data with ImageNet-pretrained weights reached 85% to 87% accuracy in under a minute of GPU training.
+- **The bigger model wasn't better.** MobileNetV3 beat ResNet18 on test while being 4.4x faster on CPU and 7x smaller.
+- **Model selection on a small validation set is noisy.** ResNet18 was chosen because of one epoch with a high validation score (0.832, versus 0.737 for MobileNetV3). I kept the rule I set before looking at the test set and deployed ResNet18, but with only 70 defective validation images, a single lucky epoch decides the choice. Next time I'd choose with cross-validation or average the last few epochs.
+- **Blowholes are the hardest defect** (40% recall for HOG, MobileNetV3 and ResNet18): they are small dark spots that look like normal surface texture at 160 pixels.
 
 Full tables, including recall per defect type and the review policy for every model, are in `reports/results.md`.
 

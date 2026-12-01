@@ -1,0 +1,200 @@
+{
+  "model": "mobilenet_v3_small",
+  "pretrained": true,
+  "parameters_millions": 1.52,
+  "train_device": "Tesla T4",
+  "train_seconds": 53.2,
+  "best_validation_macro_f1": 0.7367,
+  "settings": {
+    "model": "mobilenet_v3_small",
+    "epochs": 15,
+    "lr": 0.0005,
+    "batch_size": 32,
+    "pretrained": true,
+    "seed": 42
+  },
+  "cpu_latency_ms": 7.9,
+  "size_mb": 6.2,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.49,
+      "val_macro_f1": 0.1738,
+      "val_defect_recall": 0.5571
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.0627,
+      "val_macro_f1": 0.3406,
+      "val_defect_recall": 0.2286
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.784,
+      "val_macro_f1": 0.4142,
+      "val_defect_recall": 0.3286
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5097,
+      "val_macro_f1": 0.561,
+      "val_defect_recall": 0.6857
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4347,
+      "val_macro_f1": 0.5435,
+      "val_defect_recall": 0.4857
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.3179,
+      "val_macro_f1": 0.7051,
+      "val_defect_recall": 0.6429
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.1959,
+      "val_macro_f1": 0.7145,
+      "val_defect_recall": 0.6429
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.2373,
+      "val_macro_f1": 0.6601,
+      "val_defect_recall": 0.7714
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.1687,
+      "val_macro_f1": 0.6722,
+      "val_defect_recall": 0.6429
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.1535,
+      "val_macro_f1": 0.736,
+      "val_defect_recall": 0.6571
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.1096,
+      "val_macro_f1": 0.7367,
+      "val_defect_recall": 0.6714
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.106,
+      "val_macro_f1": 0.7216,
+      "val_defect_recall": 0.6714
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.0991,
+      "val_macro_f1": 0.7367,
+      "val_defect_recall": 0.6714
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.1132,
+      "val_macro_f1": 0.7236,
+      "val_defect_recall": 0.7
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.0929,
+      "val_macro_f1": 0.7338,
+      "val_defect_recall": 0.7143
+    }
+  ],
+  "test": {
+    "accuracy": 0.8673,
+    "macro_f1": 0.7875,
+    "defect_recall": 0.7231,
+    "false_alarm_rate": 0.0342,
+    "recall_by_class": {
+      "free": 0.966,
+      "blowhole": 0.4,
+      "break": 0.667,
+      "crack": 1.0,
+      "fray": 0.8,
+      "uneven": 0.688
+    },
+    "confusion_matrix": [
+      [
+        141,
+        2,
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        12,
+        8,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        5,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        9,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        1
+      ],
+      [
+        1,
+        0,
+        4,
+        0,
+        0,
+        11
+      ]
+    ],
+    "review_policy": [
+      {
+        "threshold": 0.5,
+        "defects_missed": 17,
+        "defect_recall": 0.7385,
+        "good_tiles_sent_to_review": 0.0342
+      },
+      {
+        "threshold": 0.7,
+        "defects_missed": 16,
+        "defect_recall": 0.7538,
+        "good_tiles_sent_to_review": 0.0685
+      },
+      {
+        "threshold": 0.9,
+        "defects_missed": 8,
+        "defect_recall": 0.8769,
+        "good_tiles_sent_to_review": 0.1918
+      },
+      {
+        "threshold": 0.97,
+        "defects_missed": 4,
+        "defect_recall": 0.9385,
+        "good_tiles_sent_to_review": 0.3425
+      }
+    ]
+  }
+}

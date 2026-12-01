@@ -1,0 +1,17 @@
+{
+  "model": "resnet18",
+  "classes": [
+    "free",
+    "blowhole",
+    "break",
+    "crack",
+    "fray",
+    "uneven"
+  ],
+  "ok_class": "free",
+  "image_size": 160,
+  "onnx_size_mb": 44.7,
+  "onnx_cpu_latency_ms": 22.1,
+  "max_logit_difference_vs_pytorch": 1e-05,
+  "same_prediction_share_vs_pytorch": 1.0
+}
